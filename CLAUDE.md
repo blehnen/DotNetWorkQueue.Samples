@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Sample applications demonstrating the [DotNetWorkQueue](https://github.com/blehnen/DotNetWorkQueue) distributed work queue library (v0.12.0) across multiple transport backends: Redis, SQL Server, PostgreSQL, SQLite, and LiteDB. Each transport has the same set of sample patterns (Producer, ProducerLinq, Consumer, ConsumerAsync, ConsumerLinq, Scheduler, SchedulerConsumer). SQL Server and PostgreSQL additionally include ProducerOutbox and ConsumerInbox (transactional outbox/inbox patterns introduced in DotNetWorkQueue 0.9.36/0.9.37).
+Sample applications demonstrating the [DotNetWorkQueue](https://github.com/blehnen/DotNetWorkQueue) distributed work queue library (v0.18.1) across multiple transport backends: Redis, SQL Server, PostgreSQL, SQLite, and LiteDB. Each transport has the same set of sample patterns (Producer, ProducerLinq, Consumer, ConsumerAsync, ConsumerLinq, Scheduler, SchedulerConsumer). SQL Server and PostgreSQL additionally include ProducerOutbox and ConsumerInbox (transactional outbox/inbox patterns introduced in DotNetWorkQueue 0.9.36/0.9.37).
 
 ## Release discipline
 
@@ -70,12 +70,12 @@ Each sample executable has:
 
 ### Key Dependencies
 
-- **DotNetWorkQueue** v0.12.0 + transport-specific packages (including `DotNetWorkQueue.Dashboard.Api`, `DotNetWorkQueue.Dashboard.Ui`)
-- **OpenTelemetry** v1.15.3 (tracing via Jaeger)
+- **DotNetWorkQueue** v0.18.1 + transport-specific packages (including `DotNetWorkQueue.Dashboard.Api`, `DotNetWorkQueue.Dashboard.Ui`)
+- **OpenTelemetry** v1.20.1 (tracing via Jaeger)
 - **App.Metrics** v4.3.0 (metrics via InfluxDB)
-- **Serilog** v4.3.0 (logging)
-- **Polly** v8.6.5 (chaos engineering)
-- **SimpleInjector** v5.5.2 (DI in executable projects)
+- **Serilog** v4.4.2 (logging)
+- **Polly** v8.9.1 (chaos engineering)
+- **SimpleInjector** v5.7.0 (DI in executable projects)
 
 ## CI
 
