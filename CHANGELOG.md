@@ -1,5 +1,20 @@
 # Changelog
 
+## 2026-12-31 — DotNetWorkQueue 0.18.1 upgrade
+
+- Bump every `DotNetWorkQueue.*` package (core, transports, Dashboard.Api/Ui/Client) from **0.17.0** to **0.18.1** across all 43 csproj files. No sample code needed to change.
+- Security: the old packages brought in `System.Text.Json` 10.0.12 and `System.Security.Cryptography.Pkcs` 8.0.1/9.0.13, which have known high severity vulnerabilities. NuGet now reports none in any solution.
+- Fix: `DashBoard.Api` did not start. Its `appsettings.json` still had the `Interceptors:TripleDes` setting, which DotNetWorkQueue 0.16.0 removed and refuses to start with. It now uses `Interceptors:Aes` with the same key as the samples, so the dashboard can decrypt their messages.
+- Remove `MsgPack.Cli` from 15 projects. No sample used it, and the Redis transport no longer depends on it.
+- Other packages:
+  - `Microsoft.Extensions.*` 10.0.9 and `System.Configuration.ConfigurationManager` 10.0.1 → **10.0.16**
+  - `OpenTelemetry.*` 1.16.0 → **1.20.1**. Not later: 1.21 and up bring in .NET 11 packages
+  - `StackExchange.Redis` 3.0.7 → **3.6.0**, `Npgsql` 10.0.3 → **10.0.4**, `Microsoft.Data.SqlClient` 7.0.1 → **7.1.2**, `System.Data.SqlClient` 4.9.0 → **4.9.1**
+  - `MudBlazor` 9.5.0 → **9.17.0**, `Serilog.AspNetCore` 9.0.0 → **10.0.0** (Dashboard.Api only)
+  - `Serilog` 4.3.0 → **4.4.2**, `Serilog.Sinks.Console` 6.1.1 → **6.1.2**, `SimpleInjector` 5.5.2 → **5.7.0**, `Polly` 8.6.5 → **8.9.1**, `Microsoft.IO.RecyclableMemoryStream` 3.0.1 → **4.0.1**
+  - Tests: MSTest 3.7.3 → **4.5.3**, `Microsoft.NET.Test.Sdk` 17.12.0 → **18.13.0**, `JunitXml.TestLogger` 8.0.0 → **8.1.0**
+- Verified: all eight solutions build with no warnings, for net48 as well where it is targeted. All 13 integration tests pass, against real SQL Server, PostgreSQL and Redis servers too. The net48 builds were not run.
+
 ## 2026-09-15 — DotNetWorkQueue 0.12.0 upgrade
 
 - Bump every `DotNetWorkQueue.*` package (core, transports, Dashboard.Api/Ui/Client) from **0.9.43** to **0.12.0** across 43 csproj files (137 `PackageReference` attributes). No transitive pin changes: 0.12.0's dependency tree needs nothing the samples did not already pin, and every solution restores and builds with no NU warnings.
